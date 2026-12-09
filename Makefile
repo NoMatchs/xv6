@@ -196,9 +196,12 @@ UPROGS=\
 	$U/_forphan\
 	$U/_dorphan\
 	$U/_sleep\
+	$U/_trace\
 	$U/_sixfive\
 	$U/_memdump\
 	$U/_find\
+	$U/_trace\
+	$U/_memtest\
 
 ifeq ($(LAB),syscall)
 UPROGS += \

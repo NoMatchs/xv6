@@ -105,3 +105,45 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+// 在 kernel/sysproc.c 末尾：
+uint64
+sys_trace(void)
+{
+  int mask;
+  // 获取第 0 个参数（整数类型）
+  argint(0, &mask);  
+  // 存入当前进程的结构体
+  myproc()->trace_mask = mask;
+  return 0;
+}
+
+uint64
+sys_sleep(void)
+{
+  int n;
+  uint ticks0;
+
+  argint(0, &n); // 从用户态获取第一个整型参数（休眠的 tick 数）
+  if(n < 0)
+    n = 0;
+  
+  acquire(&tickslock);
+  ticks0 = ticks;
+  while(ticks - ticks0 < n){
+    if(killed(myproc())){
+      release(&tickslock);
+      return -1;
+    }
+    sleep(&ticks, &tickslock);
+  }
+  release(&tickslock);
+  
+  return 0;
+}
+
+uint64
+sys_meminfo(void)
+{
+  return freemem();
+}

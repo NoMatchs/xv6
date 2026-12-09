@@ -8,8 +8,6 @@ int main(int argc, char *argv[]) {
         exit(1);
     }
 
-    int ticks = atoi(argv[1]);
-    pause(ticks);
-
+    sleep(atoi(argv[1]));
     exit(0);
 }
